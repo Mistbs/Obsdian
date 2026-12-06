@@ -1,8 +1,23 @@
 /* ==========================================================================
    Obsidian Launcher 下载页 — 交互脚本
-   01 工具 · 02 背景粒子 · 03 聚光灯/进度条 · 04 导航
-   05 滚动出现 · 06 卡片倾斜 · 07 磁吸按钮 · 08 复制密码
+   00 配置 · 01 工具 · 02 进站验证（Turnstile）
+   03 背景粒子 · 04 聚光灯/进度条 · 05 导航
+   06 滚动出现 · 07 卡片倾斜 · 08 磁吸按钮 · 09 复制密码
    ========================================================================== */
+
+/* ===== 00 配置 ===== */
+const CONFIG = {
+  // 在 Cloudflare 控制台 → Turnstile → 添加站点 里拿到的 Site Key
+  // 留空或保持 YOUR_SITE_KEY 时，页面会进入演示模式（按钮点一下就进）。
+  turnstileSiteKey: 'YOUR_SITE_KEY',
+
+  // 可选：服务端校验地址（Cloudflare Worker），例如 'https://xxx.workers.dev/verify'
+  // 填了以后，浏览器端拿到 token 还要 Worker 用 secret 校验通过才放行，安全性更高。
+  verifyEndpoint: '',
+
+  // 验证通过后，多少小时内不再重复验证
+  sessionHours: 8
+};
 
 (function () {
   'use strict';
@@ -13,7 +28,132 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ===== 02 背景粒子 ===== */
+  /* ===== 02 进站验证 ===== */
+  function initGate() {
+    const gate = $('#gate');
+    if (!gate) return;
+
+    const box = $('#turnstileBox');
+    const statusEl = $('#gateStatus');
+    const noteEl = $('#gateNote');
+    const STORE_KEY = 'obsidian_gate_pass';
+    const HOURS = Number(CONFIG.sessionHours) || 8;
+    const keyMissing = !CONFIG.turnstileSiteKey || CONFIG.turnstileSiteKey.indexOf('YOUR_SITE_KEY') === 0;
+
+    function setStatus(text, type) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.className = 'gate-status' + (type ? ' is-' + type : '');
+    }
+
+    function verifiedRecently() {
+      try {
+        const t = parseInt(sessionStorage.getItem(STORE_KEY) || '0', 10);
+        return !!t && Date.now() - t < HOURS * 3600 * 1000;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function unlock(instant) {
+      if (instant) gate.classList.add('no-anim');
+      gate.classList.add('is-hidden');
+      document.body.classList.remove('is-locked');
+      gate.setAttribute('aria-hidden', 'true');
+      try { sessionStorage.setItem(STORE_KEY, String(Date.now())); } catch (err) {}
+      if (!instant) setStatus('已验证 ', 'ok');
+    }
+
+    // 本会话已通过，直接放行，不闪一下
+    if (verifiedRecently()) {
+      unlock(true);
+      return;
+    }
+
+    document.body.classList.add('is-locked');
+
+    function onFail(msg) {
+      setStatus(msg || '验证出错，请刷新页面重试', 'err');
+    }
+
+    // 浏览器端通过后的回调
+    async function pass(token) {
+      setStatus('验证通过，正在进入…', 'ok');
+
+      if (CONFIG.verifyEndpoint) {
+        try {
+          const res = await fetch(CONFIG.verifyEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!data || !data.ok) {
+            onFail('服务端校验未通过，请再试一次');
+            if (window.turnstile) window.turnstile.reset();
+            return;
+          }
+        } catch (err) {
+          onFail('连不上校验服务，请稍后重试');
+          return;
+        }
+      }
+
+      setTimeout(() => unlock(false), 400);
+    }
+
+    // 演示模式：还没填 Site Key
+    if (keyMissing) {
+      const demo = document.createElement('button');
+      demo.type = 'button';
+      demo.className = 'gate-demo';
+      demo.innerHTML = '<span class="gate-check"></span><span>我是真人，点击进入</span>';
+      demo.addEventListener('click', () => {
+        if (demo.classList.contains('is-checking')) return;
+        demo.classList.add('is-checking');
+        setStatus('验证中…', '');
+        setTimeout(() => unlock(false), 620);
+      });
+      if (box) box.appendChild(demo);
+      setStatus('演示模式：尚未配置 Site Key', 'warn');
+      if (noteEl) noteEl.textContent = '在 script.js 顶部填入 Turnstile Site Key 后，这里会自动换成正式验证组件。';
+      return;
+    }
+
+    // 正式模式：动态加载 Turnstile，显式渲染
+    window.obsidianTurnstileReady = function () {
+      if (!window.turnstile || !box) {
+        onFail('验证组件未就绪，请刷新页面');
+        return;
+      }
+      try {
+        window.turnstile.render(box, {
+          sitekey: CONFIG.turnstileSiteKey,
+          theme: 'dark',
+          language: 'zh-cn',
+          size: 'flexible',
+          callback: function (token) { pass(token); },
+          'error-callback': function () { onFail('验证组件出错，请刷新页面重试'); },
+          'expired-callback': function () { setStatus('验证已过期，请重新验证', 'warn'); },
+          'timeout-callback': function () { setStatus('验证超时，请重新点击', 'warn'); }
+        });
+        setStatus('请完成上方验证');
+      } catch (err) {
+        onFail('验证组件初始化失败，请刷新页面');
+      }
+    };
+
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=obsidianTurnstileReady';
+    script.async = true;
+    script.defer = true;
+    script.onerror = function () {
+      onFail('验证组件加载失败，检查网络或广告拦截插件');
+    };
+    document.head.appendChild(script);
+  }
+
+  /* ===== 03 背景粒子 ===== */
   function initDust() {
     const canvas = $('#dust');
     if (!canvas) return;
@@ -87,7 +227,7 @@
     if (!reduceMotion) draw();
   }
 
-  /* ===== 03 聚光灯 / 进度条 ===== */
+  /* ===== 04 聚光灯 / 进度条 ===== */
   function initSpotlight() {
     const light = $('#spotlight');
     const bar = $('#progress');
@@ -114,7 +254,7 @@
     }
   }
 
-  /* ===== 04 导航 ===== */
+  /* ===== 05 导航 ===== */
   function initNav() {
     const nav = $('#nav');
     const links = $('#navLinks');
@@ -138,7 +278,7 @@
     }
   }
 
-  /* ===== 05 滚动出现 ===== */
+  /* ===== 06 滚动出现 ===== */
   function initReveal() {
     const items = $$('[data-reveal]');
     if (!items.length) return;
@@ -164,7 +304,7 @@
     items.forEach((el) => io.observe(el));
   }
 
-  /* ===== 06 卡片倾斜 ===== */
+  /* ===== 07 卡片倾斜 ===== */
   function initTilt() {
     if (!finePointer || reduceMotion) return;
     $$('.tilt').forEach((card) => {
@@ -181,7 +321,7 @@
     });
   }
 
-  /* ===== 07 磁吸按钮 ===== */
+  /* ===== 08 磁吸按钮 ===== */
   function initMagnetic() {
     if (!finePointer || reduceMotion) return;
     $$('.magnetic').forEach((el) => {
@@ -195,7 +335,7 @@
     });
   }
 
-  /* ===== 08 复制密码 ===== */
+  /* ===== 09 复制密码 ===== */
   function initCopy() {
     const toast = $('#toast');
     let timer = 0;
@@ -258,6 +398,7 @@
 
   /* ===== 启动 ===== */
   document.addEventListener('DOMContentLoaded', () => {
+    initGate();
     initDust();
     initSpotlight();
     initNav();
