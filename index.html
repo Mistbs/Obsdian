@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#05060a" />
+<title>NEXUS — 造一场视觉风暴</title>
+<meta name="description" content="NEXUS 是一个关于光、像素与代码的视觉实验室。" />
+<link rel="preconnect" href="https://miaoda.feishu.cn" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- 自定义光标 -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- 背景层 -->
+<canvas id="stars"></canvas>
+<div class="grid-bg"></div>
+<div class="aurora">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+<div class="scanlines"></div>
+
+<!-- ===== 导航 ===== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand-dot"></span>
+    <span class="brand-name">NEXUS</span>
+    <span class="brand-sub">/ studio</span>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#capability"><span>能力</span></a>
+    <a href="#showcase"><span>作品</span></a>
+    <a href="#stats"><span>数据</span></a>
+    <a href="#contact"><span>联系</span></a>
+  </nav>
+
+  <a class="nav-cta" href="#contact"><span>开始合作</span></a>
+
+  <button class="burger" id="burger" aria-label="打开菜单">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===== 首屏 ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge" data-reveal>
+        <span class="pulse"></span>
+        <span>SYSTEM ONLINE · 2026</span>
+      </div>
+
+      <h1 class="glitch" data-text="造一场视觉风暴" data-reveal>
+        造一场<span class="hl">视觉风暴</span>
+      </h1>
+
+      <p class="hero-sub" data-reveal>
+        <span id="typed"></span><span class="caret"></span>
+      </p>
+
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn-primary magnetic" href="#showcase">
+          <span>进入实验室</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        </a>
+        <a class="btn btn-ghost magnetic" href="#capability"><span>看看我们在做什么</span></a>
+      </div>
+
+      <div class="hero-foot" data-reveal>
+        <div class="hero-tags">
+          <span>WEBGL</span><span>MOTION</span><span>GLITCH</span><span>REALTIME</span>
+        </div>
+        <a class="scroll-hint" href="#capability">
+          <span class="mouse"><i></i></span>
+          <span>向下滚动</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 跑马灯 ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>DESIGN</span><i>✳</i><span>MOTION</span><i>✳</i><span>CODE</span><i>✳</i><span>3D</span><i>✳</i><span>GLITCH</span><i>✳</i><span>REALTIME</span><i>✳</i>
+      <span>DESIGN</span><i>✳</i><span>MOTION</span><i>✳</i><span>CODE</span><i>✳</i><span>3D</span><i>✳</i><span>GLITCH</span><i>✳</i><span>REALTIME</span><i>✳</i>
+    </div>
+  </div>
+
+  <!-- ===== 能力 ===== -->
+  <section class="section" id="capability">
+    <div class="section-head">
+      <p class="kicker" data-reveal><span>01 / CAPABILITY</span></p>
+      <h2 class="section-title" data-reveal>把抽象的东西<br />做成<em>能摸到的</em>体验</h2>
+      <p class="section-desc" data-reveal>不堆组件，不讲道理。只负责让画面在第一秒抓住人，让交互在第二秒留住人。</p>
+    </div>
+
+    <div class="cards">
+      <article class="card tilt" data-reveal>
+        <div class="card-top"><span class="card-num">01</span><span class="card-ico">◈</span></div>
+        <h3><span>交互动效</span></h3>
+        <p><span>滚动叙事、磁吸按钮、形变过渡，每一帧都算好时间。</span></p>
+        <div class="card-line"></div>
+      </article>
+
+      <article class="card tilt" data-reveal>
+        <div class="card-top"><span class="card-num">02</span><span class="card-ico">◉</span></div>
+        <h3><span>视觉设计</span></h3>
+        <p><span>暗色系、霓虹光、噪点质感，建立有辨识度的视觉语言。</span></p>
+        <div class="card-line"></div>
+      </article>
+
+      <article class="card tilt" data-reveal>
+        <div class="card-top"><span class="card-num">03</span><span class="card-ico">▲</span></div>
+        <h3><span>前端工程</span></h3>
+        <p><span>零依赖原生实现，首屏快、动画稳、手机上照样丝滑。</span></p>
+        <div class="card-line"></div>
+      </article>
+
+      <article class="card tilt" data-reveal>
+        <div class="card-top"><span class="card-num">04</span><span class="card-ico">❖</span></div>
+        <h3><span>实时图形</span></h3>
+        <p><span>Canvas 粒子、流体光斑、声场共鸣，让页面自己会呼吸。</span></p>
+        <div class="card-line"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 作品 ===== -->
+  <section class="section" id="showcase">
+    <div class="section-head">
+      <p class="kicker" data-reveal><span>02 / SHOWCASE</span></p>
+      <h2 class="section-title" data-reveal>实验室里的<em>四件怪东西</em></h2>
+      <p class="section-desc" data-reveal>每一件都从一句“这能做出来吗”开始，最后变成停不下来的三秒。</p>
+    </div>
+
+    <div class="panels">
+      <a class="panel p1" href="#contact" data-reveal>
+        <span class="panel-noise"></span>
+        <span class="panel-orb"></span>
+        <span class="panel-meta">
+          <span class="panel-tag">WEBGL · 2026</span>
+          <span class="panel-title">霓虹回响</span>
+          <span class="panel-desc">实时粒子声场可视化，随节拍炸开</span>
+        </span>
+        <span class="panel-arrow">↗</span>
+      </a>
+
+      <a class="panel p2" href="#contact" data-reveal>
+        <span class="panel-noise"></span>
+        <span class="panel-orb"></span>
+        <span class="panel-meta">
+          <span class="panel-tag">MOTION · 2026</span>
+          <span class="panel-title">液态边界</span>
+          <span class="panel-desc">玻璃质感与流体的暴力混合实验</span>
+        </span>
+        <span class="panel-arrow">↗</span>
+      </a>
+
+      <a class="panel p3" href="#contact" data-reveal>
+        <span class="panel-noise"></span>
+        <span class="panel-orb"></span>
+        <span class="panel-meta">
+          <span class="panel-tag">GLITCH · 2026</span>
+          <span class="panel-title">信号失真</span>
+          <span class="panel-desc">把错误当成设计的故障美学现场</span>
+        </span>
+        <span class="panel-arrow">↗</span>
+      </a>
+
+      <a class="panel p4" href="#contact" data-reveal>
+        <span class="panel-noise"></span>
+        <span class="panel-orb"></span>
+        <span class="panel-meta">
+          <span class="panel-tag">SPACE · 2026</span>
+          <span class="panel-title">深空折叠</span>
+          <span class="panel-desc">滚动驱动的三维空间穿越装置</span>
+        </span>
+        <span class="panel-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 数据 ===== -->
+  <section class="section stats" id="stats">
+    <div class="stat-grid">
+      <div class="stat" data-reveal>
+        <span class="stat-num" data-target="128" data-suffix="+">0</span>
+        <span class="stat-label">上线项目</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num" data-target="60" data-suffix="fps">0</span>
+        <span class="stat-label">稳定帧率</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num" data-target="24" data-suffix="/7">0</span>
+        <span class="stat-label">随时在线</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num" data-target="100" data-suffix="%">0</span>
+        <span class="stat-label">原生手写</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系 ===== -->
+  <section class="section contact" id="contact">
+    <div class="contact-inner">
+      <p class="kicker" data-reveal><span>03 / CONTACT</span></p>
+      <h2 class="contact-title" data-reveal>故事从一句话开始<span class="dot">.</span></h2>
+      <p class="contact-desc" data-reveal>留下邮箱，我们把下一个惊艳的页面先做给你看。</p>
+
+      <form class="subscribe" id="subscribe" data-reveal>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+        <button class="btn btn-primary magnetic" type="submit"><span>发送</span></button>
+      </form>
+      <p class="toast" id="toast"></p>
+    </div>
+
+    <div class="contact-bg" aria-hidden="true">NEXUS</div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-dot"></span>
+        <span>NEXUS / studio</span>
+      </div>
+      <div class="footer-links">
+        <a href="#capability">能力</a>
+        <a href="#showcase">作品</a>
+        <a href="#stats">数据</a>
+        <a href="#contact">联系</a>
+      </div>
+      <p class="footer-copy"><span>© 2026 NEXUS. 用光与代码手工打造。</span></p>
+    </div>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
