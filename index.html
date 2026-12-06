@@ -3,45 +3,40 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#05060a" />
-<title>NEXUS — 造一场视觉风暴</title>
-<meta name="description" content="NEXUS 是一个关于光、像素与代码的视觉实验室。" />
+<meta name="theme-color" content="#06070b" />
+<title>下载 Obsidian 启动器 — 提取密码 obsi</title>
+<meta name="description" content="Obsidian 启动器官方下载页。点击下载前往蓝奏云，提取密码：obsi。" />
 <link rel="preconnect" href="https://miaoda.feishu.cn" />
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Orbitron:wght@600;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<!-- 自定义光标 -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- 背景层 -->
-<canvas id="stars"></canvas>
-<div class="grid-bg"></div>
-<div class="aurora">
-  <span class="blob b1"></span>
-  <span class="blob b2"></span>
-  <span class="blob b3"></span>
-</div>
-<div class="scanlines"></div>
+<canvas id="dust"></canvas>
+<div class="halo halo-a"></div>
+<div class="halo halo-b"></div>
+<div class="grain"></div>
+<div class="spotlight" id="spotlight"></div>
+<div class="scroll-progress" id="progress"></div>
 
 <!-- ===== 导航 ===== -->
 <header class="nav" id="nav">
   <a class="brand" href="#top">
-    <span class="brand-dot"></span>
-    <span class="brand-name">NEXUS</span>
-    <span class="brand-sub">/ studio</span>
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2 21 7v10l-9 5-9-5V7l9-5Z" />
+      <path d="M3 7l9 5 9-5M12 12v10" />
+    </svg>
+    <span class="brand-text">OBSIDIAN</span>
+    <span class="brand-tag">launcher</span>
   </a>
 
   <nav class="nav-links" id="navLinks">
-    <a href="#capability"><span>能力</span></a>
-    <a href="#showcase"><span>作品</span></a>
-    <a href="#stats"><span>数据</span></a>
-    <a href="#contact"><span>联系</span></a>
+    <a href="#download"><span>下载</span></a>
+    <a href="#features"><span>功能</span></a>
+    <a href="#install"><span>安装说明</span></a>
   </nav>
 
-  <a class="nav-cta" href="#contact"><span>开始合作</span></a>
+  <a class="nav-dl" href="#download"><span>获取安装包</span></a>
 
   <button class="burger" id="burger" aria-label="打开菜单">
     <span></span><span></span><span></span>
@@ -52,197 +47,175 @@
 
   <!-- ===== 首屏 ===== -->
   <section class="hero">
+    <div class="cubes" aria-hidden="true">
+      <span class="cube c1"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i></span>
+      <span class="cube c2"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i></span>
+    </div>
+
     <div class="hero-inner">
       <div class="badge" data-reveal>
-        <span class="pulse"></span>
-        <span>SYSTEM ONLINE · 2026</span>
+        <span class="dot"></span>
+        <span>Obsidian Launcher · v2.4.0</span>
       </div>
 
-      <h1 class="glitch" data-text="造一场视觉风暴" data-reveal>
-        造一场<span class="hl">视觉风暴</span>
+      <h1 data-reveal>
+        下载 <em>Obsidian</em><br />启动器
       </h1>
 
       <p class="hero-sub" data-reveal>
-        <span id="typed"></span><span class="caret"></span>
+        液态玻璃界面、多实例并行、秒级进入游戏。点击下方按钮前往蓝奏云下载，提取密码已写在旁边，复制即可用。
       </p>
 
       <div class="hero-actions" data-reveal>
-        <a class="btn btn-primary magnetic" href="#showcase">
-          <span>进入实验室</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        <a class="btn btn-primary magnetic dl-btn"
+           href="https://wwbfe.lanzouq.com/i3SPI4ioqmej"
+           target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
+          <span>立即下载 · Windows x64</span>
         </a>
-        <a class="btn btn-ghost magnetic" href="#capability"><span>看看我们在做什么</span></a>
+
+        <button class="pwd magnetic" type="button" id="copyPwd" title="点击复制密码">
+          <span class="pwd-label">密码</span>
+          <code class="pwd-code" id="pwdCode">obsi</code>
+          <span class="pwd-copy" id="pwdCopy">复制</span>
+        </button>
       </div>
 
-      <div class="hero-foot" data-reveal>
-        <div class="hero-tags">
-          <span>WEBGL</span><span>MOTION</span><span>GLITCH</span><span>REALTIME</span>
-        </div>
-        <a class="scroll-hint" href="#capability">
-          <span class="mouse"><i></i></span>
-          <span>向下滚动</span>
+      <ul class="hero-meta" data-reveal>
+        <li><span>Windows 10 / 11 · 64 位</span></li>
+        <li><span>免安装</span></li>
+        <li><span>下载页需要输入密码</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 下载 ===== -->
+  <section class="section" id="download">
+    <div class="dl glass" data-reveal>
+      <span class="dl-glow" aria-hidden="true"></span>
+      <p class="kicker"><span>DOWNLOAD</span></p>
+      <h2>点击即前往<br /><em>蓝奏云下载页</em></h2>
+      <p class="dl-sub">下载页打开后输入提取密码 <b>obsi</b>，即可看到安装包并开始下载。</p>
+
+      <div class="dl-actions">
+        <a class="btn btn-primary magnetic"
+           href="https://wwbfe.lanzouq.com/i3SPI4ioqmej"
+           target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
+          <span>下载 Obsidian 启动器</span>
         </a>
+      </div>
+
+      <div class="pwd-card">
+        <span class="pwd-card-label">提取密码</span>
+        <span class="pwd-card-value">obsi</span>
+        <button class="pwd-card-btn" type="button" data-copy="obsi">复制密码</button>
+      </div>
+
+      <div class="dl-checks">
+        <span><i>①</i> 点击下载按钮</span>
+        <span><i>②</i> 输入密码 obsi</span>
+        <span><i>③</i> 下载并解压运行</span>
       </div>
     </div>
   </section>
 
-  <!-- ===== 跑马灯 ===== -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>DESIGN</span><i>✳</i><span>MOTION</span><i>✳</i><span>CODE</span><i>✳</i><span>3D</span><i>✳</i><span>GLITCH</span><i>✳</i><span>REALTIME</span><i>✳</i>
-      <span>DESIGN</span><i>✳</i><span>MOTION</span><i>✳</i><span>CODE</span><i>✳</i><span>3D</span><i>✳</i><span>GLITCH</span><i>✳</i><span>REALTIME</span><i>✳</i>
-    </div>
-  </div>
-
-  <!-- ===== 能力 ===== -->
-  <section class="section" id="capability">
+  <!-- ===== 功能 ===== -->
+  <section class="section" id="features">
     <div class="section-head">
-      <p class="kicker" data-reveal><span>01 / CAPABILITY</span></p>
-      <h2 class="section-title" data-reveal>把抽象的东西<br />做成<em>能摸到的</em>体验</h2>
-      <p class="section-desc" data-reveal>不堆组件，不讲道理。只负责让画面在第一秒抓住人，让交互在第二秒留住人。</p>
+      <p class="kicker" data-reveal><span>FEATURES</span></p>
+      <h2 data-reveal>装完就能用的<br /><em>四个理由</em></h2>
     </div>
 
     <div class="cards">
-      <article class="card tilt" data-reveal>
-        <div class="card-top"><span class="card-num">01</span><span class="card-ico">◈</span></div>
-        <h3><span>交互动效</span></h3>
-        <p><span>滚动叙事、磁吸按钮、形变过渡，每一帧都算好时间。</span></p>
-        <div class="card-line"></div>
+      <article class="card glass tilt" data-reveal>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg>
+        </div>
+        <h3><span>多实例并行</span></h3>
+        <p><span>同时开好几个客户端，各自的内存、Java、Mod 互不干扰。</span></p>
+        <span class="card-tag">Multi-Instance</span>
       </article>
 
-      <article class="card tilt" data-reveal>
-        <div class="card-top"><span class="card-num">02</span><span class="card-ico">◉</span></div>
-        <h3><span>视觉设计</span></h3>
-        <p><span>暗色系、霓虹光、噪点质感，建立有辨识度的视觉语言。</span></p>
-        <div class="card-line"></div>
+      <article class="card glass tilt" data-reveal>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.4"/><circle cx="16" cy="16" r="3.4"/><path d="M8 11.4V16h4.6"/></svg>
+        </div>
+        <h3><span>微软账号登录</span></h3>
+        <p><span>OAuth 设备码流程，令牌本地加密，过期自动续。</span></p>
+        <span class="card-tag">Xbox Live</span>
       </article>
 
-      <article class="card tilt" data-reveal>
-        <div class="card-top"><span class="card-num">03</span><span class="card-ico">▲</span></div>
-        <h3><span>前端工程</span></h3>
-        <p><span>零依赖原生实现，首屏快、动画稳、手机上照样丝滑。</span></p>
-        <div class="card-line"></div>
+      <article class="card glass tilt" data-reveal>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 4v6M4 17h16M17 14v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="7" r="2"/></svg>
+        </div>
+        <h3><span>加载器通吃</span></h3>
+        <p><span>Fabric、Forge、NeoForge、Quilt 一键装，冲突可视化对比。</span></p>
+        <span class="card-tag">Auto Install</span>
       </article>
 
-      <article class="card tilt" data-reveal>
-        <div class="card-top"><span class="card-num">04</span><span class="card-ico">❖</span></div>
-        <h3><span>实时图形</span></h3>
-        <p><span>Canvas 粒子、流体光斑、声场共鸣，让页面自己会呼吸。</span></p>
-        <div class="card-line"></div>
+      <article class="card glass tilt" data-reveal>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.6 8.2-8 9-4.4-.8-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3><span>崩溃日志说人话</span></h3>
+        <p><span>直接指出是哪个 Mod、哪条端口冲突，附可点的修复建议。</span></p>
+        <span class="card-tag">Crash Analyzer</span>
       </article>
     </div>
   </section>
 
-  <!-- ===== 作品 ===== -->
-  <section class="section" id="showcase">
+  <!-- ===== 安装说明 ===== -->
+  <section class="section" id="install">
     <div class="section-head">
-      <p class="kicker" data-reveal><span>02 / SHOWCASE</span></p>
-      <h2 class="section-title" data-reveal>实验室里的<em>四件怪东西</em></h2>
-      <p class="section-desc" data-reveal>每一件都从一句“这能做出来吗”开始，最后变成停不下来的三秒。</p>
+      <p class="kicker" data-reveal><span>INSTALL</span></p>
+      <h2 data-reveal>三步装好，<br /><em>不用折腾</em></h2>
     </div>
 
-    <div class="panels">
-      <a class="panel p1" href="#contact" data-reveal>
-        <span class="panel-noise"></span>
-        <span class="panel-orb"></span>
-        <span class="panel-meta">
-          <span class="panel-tag">WEBGL · 2026</span>
-          <span class="panel-title">霓虹回响</span>
-          <span class="panel-desc">实时粒子声场可视化，随节拍炸开</span>
-        </span>
-        <span class="panel-arrow">↗</span>
-      </a>
-
-      <a class="panel p2" href="#contact" data-reveal>
-        <span class="panel-noise"></span>
-        <span class="panel-orb"></span>
-        <span class="panel-meta">
-          <span class="panel-tag">MOTION · 2026</span>
-          <span class="panel-title">液态边界</span>
-          <span class="panel-desc">玻璃质感与流体的暴力混合实验</span>
-        </span>
-        <span class="panel-arrow">↗</span>
-      </a>
-
-      <a class="panel p3" href="#contact" data-reveal>
-        <span class="panel-noise"></span>
-        <span class="panel-orb"></span>
-        <span class="panel-meta">
-          <span class="panel-tag">GLITCH · 2026</span>
-          <span class="panel-title">信号失真</span>
-          <span class="panel-desc">把错误当成设计的故障美学现场</span>
-        </span>
-        <span class="panel-arrow">↗</span>
-      </a>
-
-      <a class="panel p4" href="#contact" data-reveal>
-        <span class="panel-noise"></span>
-        <span class="panel-orb"></span>
-        <span class="panel-meta">
-          <span class="panel-tag">SPACE · 2026</span>
-          <span class="panel-title">深空折叠</span>
-          <span class="panel-desc">滚动驱动的三维空间穿越装置</span>
-        </span>
-        <span class="panel-arrow">↗</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ===== 数据 ===== -->
-  <section class="section stats" id="stats">
-    <div class="stat-grid">
-      <div class="stat" data-reveal>
-        <span class="stat-num" data-target="128" data-suffix="+">0</span>
-        <span class="stat-label">上线项目</span>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <span class="step-num">01</span>
+        <h3><span>打开下载页</span></h3>
+        <p><span>点页面上的下载按钮，会自动跳到蓝奏云的文件页。</span></p>
       </div>
-      <div class="stat" data-reveal>
-        <span class="stat-num" data-target="60" data-suffix="fps">0</span>
-        <span class="stat-label">稳定帧率</span>
+      <div class="step" data-reveal>
+        <span class="step-num">02</span>
+        <h3><span>输入提取密码</span></h3>
+        <p><span>在密码框里填 <b>obsi</b>，点确定即可看到文件。</span></p>
       </div>
-      <div class="stat" data-reveal>
-        <span class="stat-num" data-target="24" data-suffix="/7">0</span>
-        <span class="stat-label">随时在线</span>
-      </div>
-      <div class="stat" data-reveal>
-        <span class="stat-num" data-target="100" data-suffix="%">0</span>
-        <span class="stat-label">原生手写</span>
+      <div class="step" data-reveal>
+        <span class="step-num">03</span>
+        <h3><span>解压运行</span></h3>
+        <p><span>下载后解压到任意目录，双击主程序启动，首次运行按提示登录。</span></p>
       </div>
     </div>
-  </section>
 
-  <!-- ===== 联系 ===== -->
-  <section class="section contact" id="contact">
-    <div class="contact-inner">
-      <p class="kicker" data-reveal><span>03 / CONTACT</span></p>
-      <h2 class="contact-title" data-reveal>故事从一句话开始<span class="dot">.</span></h2>
-      <p class="contact-desc" data-reveal>留下邮箱，我们把下一个惊艳的页面先做给你看。</p>
-
-      <form class="subscribe" id="subscribe" data-reveal>
-        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
-        <button class="btn btn-primary magnetic" type="submit"><span>发送</span></button>
-      </form>
-      <p class="toast" id="toast"></p>
-    </div>
-
-    <div class="contact-bg" aria-hidden="true">NEXUS</div>
+    <p class="tip" data-reveal>
+      <span class="tip-key">提示</span>
+      <span>如果浏览器提示“文件不常见”，是因为安装包没做数字签名，选择保留即可；密码区分大小写，全部小写 <b>obsi</b>。</span>
+    </p>
   </section>
 
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="brand-dot"></span>
-        <span>NEXUS / studio</span>
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 21 7v10l-9 5-9-5V7l9-5Z" />
+          <path d="M3 7l9 5 9-5M12 12v10" />
+        </svg>
+        <span>OBSIDIAN LAUNCHER</span>
       </div>
       <div class="footer-links">
-        <a href="#capability">能力</a>
-        <a href="#showcase">作品</a>
-        <a href="#stats">数据</a>
-        <a href="#contact">联系</a>
+        <a href="#download">下载</a>
+        <a href="#features">功能</a>
+        <a href="#install">安装说明</a>
       </div>
-      <p class="footer-copy"><span>© 2026 NEXUS. 用光与代码手工打造。</span></p>
     </div>
   </footer>
 </main>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script src="script.js"></script>
 </body>
