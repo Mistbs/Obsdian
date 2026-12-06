@@ -723,186 +723,6 @@ svg { display: block; }
 }
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
-/* ===== 进站验证层 ===== */
-body.is-locked { overflow: hidden; }
-
-.gate {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background:
-    radial-gradient(90% 70% at 50% 0%, rgba(90, 52, 190, 0.34), transparent 62%),
-    rgba(4, 6, 10, 0.9);
-  backdrop-filter: blur(26px) saturate(130%);
-  -webkit-backdrop-filter: blur(26px) saturate(130%);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.65s var(--ease), visibility 0.65s var(--ease);
-}
-.gate.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-.gate.no-anim,
-.gate.no-anim .gate-card { transition: none !important; animation: none !important; }
-
-.gate-glow {
-  position: absolute;
-  width: 60vw; height: 60vw;
-  max-width: 720px; max-height: 720px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(154, 107, 255, 0.28), transparent 66%);
-  filter: blur(70px);
-  pointer-events: none;
-  animation: drift 20s ease-in-out infinite;
-}
-
-.gate-card {
-  position: relative;
-  width: min(94vw, 440px);
-  padding: 30px 30px 24px;
-  text-align: center;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  background: linear-gradient(160deg, rgba(32, 23, 58, 0.9), rgba(9, 9, 16, 0.94));
-  box-shadow: 0 50px 110px -40px #000, inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-  animation: gateIn 0.75s var(--ease) both;
-}
-.gate-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 12%; right: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(154, 107, 255, 0.9), rgba(77, 226, 255, 0.7), transparent);
-}
-
-.gate-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-.gate-brand .brand-mark { width: 20px; height: 20px; }
-.gate-brand-text {
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-}
-.gate-brand-tag {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  color: var(--muted);
-  padding: 1px 6px;
-  border: 1px solid var(--stroke);
-  border-radius: 4px;
-}
-
-.gate-shield {
-  width: 54px; height: 54px;
-  margin: 26px auto 0;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
-  border: 1px solid rgba(154, 107, 255, 0.34);
-  background: linear-gradient(150deg, rgba(154, 107, 255, 0.24), rgba(77, 226, 255, 0.08));
-  box-shadow: 0 0 34px rgba(122, 76, 255, 0.35);
-}
-.gate-shield svg {
-  width: 26px; height: 26px;
-  fill: none;
-  stroke: #d9caff;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.gate-card h2 {
-  margin-top: 18px;
-  font-size: 21px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-.gate-desc {
-  margin-top: 9px;
-  font-size: 12.5px;
-  line-height: 1.8;
-  color: #98a1b5;
-}
-
-.gate-widget {
-  display: grid;
-  place-items: center;
-  min-height: 72px;
-  margin: 20px 0 4px;
-}
-
-.gate-demo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  padding: 14px 18px;
-  border-radius: 12px;
-  border: 1px dashed rgba(154, 107, 255, 0.5);
-  background: rgba(154, 107, 255, 0.1);
-  color: #efe9ff;
-  font-size: 13.5px;
-  letter-spacing: 0.02em;
-  transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease);
-}
-.gate-demo:hover { background: rgba(154, 107, 255, 0.18); border-color: rgba(190, 160, 255, 0.8); }
-.gate-check {
-  width: 17px; height: 17px;
-  border-radius: 5px;
-  border: 1px solid rgba(200, 180, 255, 0.7);
-  position: relative;
-  flex: 0 0 17px;
-  transition: background 0.3s, border-color 0.3s;
-}
-.gate-demo.is-checking .gate-check { background: var(--green); border-color: var(--green); }
-.gate-demo.is-checking .gate-check::after {
-  content: "";
-  position: absolute;
-  left: 5px; top: 1.5px;
-  width: 5px; height: 9px;
-  border: solid #07120c;
-  border-width: 0 1.6px 1.6px 0;
-  transform: rotate(45deg);
-}
-
-.gate-status {
-  min-height: 18px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  color: #7d869b;
-  transition: color 0.3s;
-}
-.gate-status.is-ok { color: var(--green); }
-.gate-status.is-warn { color: #ffc46b; }
-.gate-status.is-err { color: #ff7b9c; }
-
-.gate-note {
-  margin-top: 12px;
-  font-size: 10.5px;
-  line-height: 1.7;
-  color: #5c6579;
-}
-
-.gate-foot {
-  position: absolute;
-  bottom: 22px;
-  left: 0; right: 0;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.26em;
-  color: #454e60;
-}
-
 /* ===== 09 关键帧 ===== */
 @keyframes drift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -920,10 +740,6 @@ body.is-locked { overflow: hidden; }
 @keyframes cubeSpin {
   from { transform: rotateX(-22deg) rotateY(-30deg); }
   to { transform: rotateX(-22deg) rotateY(330deg); }
-}
-@keyframes gateIn {
-  from { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
 }
 
 [data-reveal] {
@@ -977,9 +793,6 @@ body.is-locked { overflow: hidden; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .footer-links { margin-left: 0; }
 
-  .gate { padding: 16px; }
-  .gate-card { padding: 26px 20px 20px; border-radius: 20px; }
-  .gate-foot { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

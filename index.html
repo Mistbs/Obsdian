@@ -12,34 +12,6 @@
 </head>
 <body>
 
-<!-- ===== 进站验证层（Turnstile） ===== -->
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <span class="gate-glow" aria-hidden="true"></span>
-  <div class="gate-card">
-    <div class="gate-brand">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2 21 7v10l-9 5-9-5V7l9-5Z" />
-        <path d="M3 7l9 5 9-5M12 12v10" />
-      </svg>
-      <span class="gate-brand-text">OBSIDIAN</span>
-      <span class="gate-brand-tag">launcher</span>
-    </div>
-
-    <div class="gate-shield">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.6 8.2-8 9-4.4-.8-8-4-8-9V6l8-3Z"/><path d="M12 11v3.5M12 8.2v.2"/></svg>
-    </div>
-
-    <h2 id="gateTitle">进入前先验证一下</h2>
-    <p class="gate-desc">为防止脚本刷下载链接，进站前需完成一次人机验证。通过后本次会话内不再重复。</p>
-
-    <div class="gate-widget" id="turnstileBox"></div>
-
-    <p class="gate-status" id="gateStatus">正在加载验证组件…</p>
-    <p class="gate-note" id="gateNote">验证由 Cloudflare Turnstile 提供，不收集你的浏览记录。</p>
-  </div>
-
-  <p class="gate-foot">OBSIDIAN LAUNCHER · LANZOU DOWNLOAD</p>
-</div>
 
 <canvas id="dust"></canvas>
 <div class="halo halo-a"></div>
